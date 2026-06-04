@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز صيانة الإبداع الذكية | خبراء صيانة وتوريد أجهزة الليزر</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0056b3; 
+            --secondary: #00a8cc; 
+            --dark: #1e272e;
+            --light: #f8fafc;
+            --accent: #e74c3c;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* الشريط العلوي */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px; 
+        }
+
+        .logo-container img {
+            height: 105px; 
+            width: auto;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-subtitle {
+            font-size: 13px;
+            color: #4a5568;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            margin: 0 15px;
+            font-weight: 700;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .contact-btn {
+            background: linear-gradient(45deg, #0e3562, var(--secondary));
+            color: white !important;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 168, 204, 0.3);
+        }
+
+        /* قسم الواجهة الرئيسي */
+        .hero-slider-section {
+            background: linear-gradient(135deg, #f5f9fd 0%, #eef5fc 100%);
+            padding: 50px 0 40px 0; /* تم تعديل الحواف لتكون بعرض الشاشة */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-center-title {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-weight: 900;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.05);
+            padding: 0 20px;
+        }
+
+        .marketing-headline {
+            font-size: 28px;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 800;
+            margin-top: 0;
+            padding: 0 20px;
+        }
+
+        .marketing-headline span {
+            color: var(--accent);
+        }
+
+        .marketing-text {
+            font-size: 20px;
+            color: #4a5568;
+            max-width: 850px;
+            margin: 0 auto 40px auto;
+            line-height: 1.8;
+            padding: 0 20px;
+        }
+
+        .swiper {
+            width: 100%;
+            max-width: 100%; /* تمديد العرض لكامل الشاشة */
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+            width: 280px;
+            height: 360px;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 86, 179, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            box-sizing: border-box;
+            transition: 0.4s ease;
+            border: 1px solid rgba(0, 86, 179, 0.05);
+        }
+
+        .swiper-slide-active {
+            box-shadow: 0 20px 40px rgba(0, 168, 204, 0.25);
+            border: 1px solid var(--secondary);
+        }
+
+        .swiper-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.05));
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 30px auto 0 auto;
+            padding: 0 20px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border-bottom: 4px solid var(--primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 86, 179, 0.12);
+            border-bottom-color: var(--secondary);
+        }
+
+        .feature-box i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover i {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .feature-box h3 {
+            font-size: 17px;
+            margin: 10px 0 0 0;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        /* تنسيق المنتجات */
+        .store-section {
+            padding: 80px 20px;
+            background-color: var(--light);
+            text-align: center;
+        }
+
+        .store-section.bg-white {
+            background-color: #ffffff;
+        }
+
+        .store-section h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-weight: 900;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .store-section.bg-white .product-card {
+            background: var(--light);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 86, 179, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .product-title {
+            font-size: 16px;
+            color: var(--dark);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            direction: ltr; /* للحفاظ على تنسيق الأسماء الإنجليزية بشكل صحيح */
+        }
+
+        .order-btn-product {
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: block;
+            text-align: center;
+            transition: 0.3s;
+            font-size: 16px;
+            margin-top: auto;
+        }
+
+        .order-btn-product:hover {
+            background-color: #1ebd5a;
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .order-btn-product i {
+            margin-left: 8px;
+        }
+
+        /* قسم الخدمات الشاملة */
+        .services-section {
+            padding: 80px 20px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .services-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--light);
+            width: 30%;
+            min-width: 280px;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            background: linear-gradient(185deg, #ffffff, #eef5fc);
+            transform: translateY(-5px);
+        }
+
+        .service-card .icon-wrap {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(0, 168, 204, 0.1);
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .service-card .icon-wrap i {
+            font-size: 35px;
+            color: var(--primary);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* قسم من نحن */
+        .about-us {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .about-us h2 {
+            font-size: 36px;
+            color: var(--secondary);
+            margin-bottom: 30px;
+        }
+
+        .about-us p {
+            font-size: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 2;
+        }
+
+        /* قسم التواصل */
+        .contact-section {
+            padding: 70px 20px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .contact-card {
+            background: var(--light);
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--primary);
+        }
+
+        .contact-card h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .phone-number {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: 1px;
+            direction: ltr;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 30px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-btn i {
+            margin-left: 10px;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 15px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px; 
+                flex-direction: column; 
+                gap: 15px; 
+                text-align: center;
+            }
+
+            .logo-container {
+                flex-direction: column; 
+                gap: 10px;
+            }
+
+            .logo-container img {
+                height: 70px; 
+            }
+
+            .logo-text {
+                align-items: center;
+            }
+
+            .logo-title {
+                font-size: 18px; 
+            }
+
+            .logo-subtitle {
+                font-size: 12px; 
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 14px;
+            }
+
+            .contact-btn {
+                padding: 8px 20px;
+                font-size: 14px;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="image_d9f32c.png" alt="شعار الإبداع الذكية">
+            <div class="logo-text">
+                <div class="logo-title">مركز صيانة الإبداع الذكية</div>
+                <div class="logo-subtitle">حلول متقدمة لصيانة الليزر الطبي</div>
+            </div>
+        </div>
+        <nav>
+            <a href="#">الرئيسية</a>
+            <a href="#spare-parts">قطع غيار واكسسوارات الاجهزة</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#contact" class="contact-btn">طلب صيانة</a>
+        </nav>
+    </header>
+
+    <section class="hero-slider-section">
+        <h1 class="main-center-title">مركز صيانة الإبداع الذكية لصيانة أجهزة الليزر الطبية</h1>
+        
+        <h2 class="marketing-headline">لا تدع الأعطال توقف <span>عيادتك!</span></h2>
+        
+        <p class="marketing-text">
+            نحن ندرك أن توقف جهاز الليزر يعني توقف العمل بالكامل. نضع بين يديك خبرتنا الطويلة في تشخيص وصيانة الأنظمة الطبية العالمية، لضمان استمرارية عيادتك بأقصى كفاءة وأعلى درجات الأمان.
+        </p>
+        
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="image_d7b0f6.png" alt="صيانة أجهزة ليزر"></div>
+                <div class="swiper-slide"><img src="image_d7b12e.png" alt="صيانة أجهزة ليزر طاقة"></div>
+                <div class="swiper-slide"><img src="image_d7b14f.png" alt="إصلاح أجهزة الليزر الطبية"></div>
+                <div class="swiper-slide"><img src="image_d7b4b1.png" alt="قطع غيار ومعايرة ليزر"></div>
+                <div class="swiper-slide"><img src="image_d7b50f.png" alt="صيانة مركز الإبداع الذكية"></div>
+                <div class="swiper-slide"><img src="slider_extra_1.jpg" alt="صيانة متقدمة 1"></div>
+                <div class="swiper-slide"><img src="slider_extra_2.jpg" alt="صيانة متقدمة 2"></div>
+                <div class="swiper-slide"><img src="slider_extra_3.jpg" alt="صيانة متقدمة 3"></div>
+                <div class="swiper-slide"><img src="slider_extra_4.jpg" alt="صيانة متقدمة 4"></div>
+                <div class="swiper-slide"><img src="slider_extra_5.jpg" alt="صيانة متقدمة 5"></div>
+                <div class="swiper-slide"><img src="slider_extra_6.jpg" alt="صيانة متقدمة 6"></div>
+                <div class="swiper-slide"><img src="slider_extra_7.jpg" alt="صيانة متقدمة 7"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-microscope"></i>
+                <h3>دقة في التشخيص المتقدم</h3>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-bolt-lightning"></i>
+                <h3>سرعة استجابة للحالات الطارئة</h3>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>قطع غيار أصلية ومضمونة</h3>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-sliders"></i>
+                <h3>معايرة دقيقة لنتائج علاجية آمنة</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="store-section bg-white" id="spare-parts">
+        <h2>قطع غيار واكسسوارات الاجهزة</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <img src="alex_yag_safety_eyewear.jpg" alt="ALEX & YAG SAFETY EYEWEAR" class="product-image">
+                <h3 class="product-title">ALEX & YAG SAFETY EYEWEAR 755.1064 nm</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20ALEX%20&%20YAG%20SAFETY%20EYEWEAR%20755.1064%20nm" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_patient_shields.jpg" alt="CANDELA PATIENT SHIELDS" class="product-image">
+                <h3 class="product-title">CANDELA PATIENT SHIELDS 1 PCS</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PATIENT%20SHIELDS%201%20PCS" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_distance_gauge.jpg" alt="CANDELA DESTANS GAUGE" class="product-image">
+                <h3 class="product-title">CANDELA DESTANS GAUGE (15-18-24 mm)</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20DESTANS%20GAUGE%20(15-18-24%20mm)" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_premium_windows.jpg" alt="CANDELA PREMIUM WINDOWS" class="product-image">
+                <h3 class="product-title">CANDELA PREMIUM WINDOWS</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PREMIUM%20WINDOWS" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_window_holder.jpg" alt="CANDELA SERIES WINDOW HOLDER" class="product-image">
+                <h3 class="product-title">CANDELA SERIES WINDOW HOLDER</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20SERIES%20WINDOW%20HOLDER" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_dcd_handpiece.jpg" alt="CANDELA PRO DELIVERY SYSTEM" class="product-image">
+                <h3 class="product-title">CANDELA PRO DELIVERY SYSTEM DCD HAND PIECE</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PRO%20DELIVERY%20SYSTEM%20DCD%20HAND%20PIECE" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_cryogen_connector.jpg" alt="CANDELA CRYOGEN CONNECTOR-FEMALE" class="product-image">
+                <h3 class="product-title">CANDELA CRYOGEN CONNECTOR-FEMALE</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20CRYOGEN%20CONNECTOR-FEMALE" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_power_supply.jpg" alt="CANDELA MAX PRO POWEER SUPPLY" class="product-image">
+                <h3 class="product-title">CANDELA MAX PRO POWEER SUPPLY</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20MAX%20PRO%20POWEER%20SUPPLY" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_hv_dump_pcb.jpg" alt="CANDELA GMAX PRO HV DUMP PCB" class="product-image">
+                <h3 class="product-title">CANDELA GMAX PRO GENTLE MAX HV DUMP PCB</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20GMAX%20PRO%20GENTLE%20MAX%20HV%20DUMP%20PCB" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_laser_head.jpg" alt="CANDELA LASER HEAD" class="product-image">
+                <h3 class="product-title">CANDELA LASER HEAD</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20LASER%20HEAD" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="skin_protector.jpg" alt="Skin protector" class="product-image">
+                <h3 class="product-title">Skin protector</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20Skin%20protector" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_dcd_valve.jpg" alt="CANDELA DCD VALVE" class="product-image">
+                <h3 class="product-title">CANDELA DCD VALVE</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20DCD%20VALVE" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_lens_end_cap.jpg" alt="CANDELA PRO SLIDER LENS END CAP" class="product-image">
+                <h3 class="product-title">CANDELA PRO SLIDER 20 22 24 MM LENS END CAP</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PRO%20SLIDER%2020%2022%2024%20MM%20LENS%20END%20CAP" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_handpiece_cover.jpg" alt="CANDELA PRO ACC HANDPIECE COVER" class="product-image">
+                <h3 class="product-title">CANDELA PRO ACC HANDPIECE COVER</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PRO%20ACC%20HANDPIECE%20COVER" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_pro_pcb_board.jpg" alt="CANDELA PRO PCB DISTRIBUEON BOARD" class="product-image">
+                <h3 class="product-title">CANDELA PRO PCB DISTRIBUEON BOARD</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PRO%20PCB%20DISTRIBUEON%20BOARD" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_mgl_screen.jpg" alt="CANDELA MGL SCREEN" class="product-image">
+                <h3 class="product-title">CANDELA MGL SCREEN</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20MGL%20SCREEN" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_flow_sensor.jpg" alt="CANDELA PRO FLOW SENSOR" class="product-image">
+                <h3 class="product-title">CANDELA PRO FLOW SENSOR</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PRO%20FLOW%20SENSOR" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_heater_rod.jpg" alt="CANDELA PRO HEATER ROD" class="product-image">
+                <h3 class="product-title">CANDELA PRO HEATER ROD</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20PRO%20HEATER%20ROD" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+            <div class="product-card">
+                <img src="candela_mgl_pcb_board.jpg" alt="CANDELA MGL PCB DISTRIBUEON BOARD" class="product-image">
+                <h3 class="product-title">CANDELA MGL PCB DISTRIBUEON BOARD</h3>
+                <a href="https://wa.me/966541912940?text=أرغب%20بطلب%20منتج:%20CANDELA%20MGL%20PCB%20DISTRIBUEON%20BOARD" class="order-btn-product" target="_blank"><i class="fa-brands fa-whatsapp"></i> أطلب الآن</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <h2>منظومة خدماتنا المتكاملة</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <div class="icon-wrap"><i class="fa-solid fa-box-open"></i></div>
+                <h3>توريد المستهلكات والإكسسوارات</h3>
+                <p>تأمين وتوريد كافة مستهلكات وإكسسوارات عمليات الليزر الطبية بجودة عالية توافق أرقى المعايير والمواصفات التشغيلية.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon-wrap"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3>تركيب قطع الغيار والضمان</h3>
+                <p>تركيب قطع الغيار الأصلية والعدسات بدقة متناهية، مع تقديم ضمانات حقيقية ومعتمدة على جميع عمليات الصيانة المنفذة.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon-wrap"><i class="fa-solid fa-calendar-check"></i></div>
+                <h3>عقود الصيانة الدورية</h3>
+                <p>برامج صيانة وقائية مجدولة دورياً لتفادي الأعطال الفجائية، الحفاظ على استقرار الطاقة الصادرة، وإطالة العمر الافتراضي لمنظومة الليزر.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-us" id="about">
+        <h2>من نحن؟</h2>
+        <p>
+            نحن مجموعة من المتخصصين والمهندسين الخبراء في علوم الليزر والهندسة الطبية، نجمع بين الشغف التقني والخبرة الميدانية لتقديم خدمات صيانة ترتقي لمعايير الجودة العالمية وتلبي تطلعات القطاع الصحي.
+        </p>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-card">
+            <h3>للتواصل المباشر وطلب الصيانة</h3>
+            <p>فريقنا الهندسي مستعد لتلقي بلاغات الأعطال وتلبية طلباتكم فوراً.</p>
+            
+            <div class="phone-number">0541912940</div>
+            
+            <br>
+            <a href="https://wa.me/966541912940" class="whatsapp-btn" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> تواصل عبر الواتساب الآن
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - مركز صيانة الإبداع الذكية لأجهزة الليزر الطبية.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            loop: true, /* هذه الخاصية تجعل الصور كحلقة مستمرة */
+            autoplay: {
+                delay: 2800,
+                disableOnInteraction: false,
+            },
+            coverflowEffect: {
+                rotate: 15,
+                stretch: 0,
+                depth: 120,
+                modifier: 1.5,
+                slideShadows: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+        });
+    </script>
+</body>
+</html>
